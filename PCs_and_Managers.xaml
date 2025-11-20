@@ -1,0 +1,35 @@
+﻿<Window x:Class="CMCS_Prototype.PCs_and_Managers"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CMCS_Prototype"
+        mc:Ignorable="d"
+        Title="PCs_and_Managers" Height="450" Width="800">
+    <Grid>
+        <StackPanel Margin="20">
+            <Label Content="Pending Claims" FontSize="18" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <DataGrid x:Name="PendingClaimsDataGrid" Height="300" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Claim ID" Binding="{Binding Id}" Width="80"/>
+                    <DataGridTextColumn Header="Lecturer" Binding="{Binding LecturerName}" Width="150"/>
+                    <DataGridTextColumn Header="Month" Binding="{Binding Month}" Width="100"/>
+                    <DataGridTextColumn Header="Hours" Binding="{Binding Hours}" Width="80"/>
+                    <DataGridTextColumn Header="Submitted On" Binding="{Binding Date}" Width="120"/>
+                    <DataGridTemplateColumn Header="Actions" Width="200">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Content="Approve" Width="80" Margin="0,0,10,0" IsEnabled="False"/>
+                                    <Button Content="Reject" Width="80" Margin="0,0,10,0" IsEnabled="False"/>
+                                    <Button Content="View Details" Width="80" IsEnabled="False"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>

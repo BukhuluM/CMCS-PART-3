@@ -1,0 +1,71 @@
+﻿<Window x:Class="CMCS_Prototype.SubmitClaimWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CMCS_Prototype"
+        mc:Ignorable="d"
+        Title="Submit New Claim" Height="500" Width="600" WindowStartupLocation="CenterScreen">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Submit New Claim" FontSize="18" FontWeight="Bold" Grid.Row="0"/>
+
+        <StackPanel Grid.Row="1" Margin="0,20,0,0">
+
+            <Label Content="Month:"/>
+            <ComboBox x:Name="MonthComboBox" Margin="0,5,0,10" Height="25">
+                <ComboBoxItem Content="January"/>
+                <ComboBoxItem Content="February"/>
+                <ComboBoxItem Content="March"/>
+                <ComboBoxItem Content="April"/>
+                <ComboBoxItem Content="May"/>
+                <ComboBoxItem Content="June"/>
+                <ComboBoxItem Content="July"/>
+                <ComboBoxItem Content="August"/>
+                <ComboBoxItem Content="September"/>
+                <ComboBoxItem Content="October"/>
+                <ComboBoxItem Content="November"/>
+                <ComboBoxItem Content="December"/>
+            </ComboBox>
+
+            
+            <Label Content="Year:"/>
+            <TextBox x:Name="YearTextBox" Margin="0,5,0,10" Height="25" Text="2025"/>
+
+            
+            <Label Content="Claim Date:"/>
+            <DatePicker x:Name="ClaimDatePicker" Margin="0,5,0,10" Height="25"/>
+
+            
+            <Label Content="Hours Worked:"/>
+            <TextBox x:Name="HoursWorkedTextBox" Margin="0,5,0,10" Height="25" Text="0"/>
+            <TextBlock x:Name="HoursWorkedError" Foreground="Red" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+            
+            <Label Content="Hourly Rate (ZAR):"/>
+            <TextBox x:Name="HourlyRateTextBox" Margin="0,5,0,10" Height="25" Text="0"/>
+            <TextBlock x:Name="HourlyRateError" Foreground="Red" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+            <Label Content="Total Claim Amount (ZAR):" FontWeight="Bold"/>
+            <TextBox x:Name="TotalAmountTextBox" Margin="0,5,0,10" Height="25" 
+                     IsReadOnly="True" Background="LightGray" FontWeight="Bold" 
+                     Text="{Binding TotalAmount, StringFormat=C}"/>
+
+            
+            <TextBlock x:Name="DateError" Foreground="Red" Margin="0,0,0,10" Visibility="Collapsed"/>
+
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Submit Claim" Width="100" Height="30" Margin="0,0,10,0" 
+                    Click="SubmitClaimButton_Click" FontWeight="Bold"/>
+            <Button Content="Cancel" Width="80" Height="30" Click="CancelButton_Click"/>
+        </StackPanel>
+        
+    </Grid>
+</Window>
